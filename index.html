@@ -37,20 +37,32 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:8px 15px 25px}
 <div class="actions"><button class="primary hidden" id="next">למילה הבאה ←</button><button class="secondary" id="showKey">הצגת לוח הסימנים</button></div>
 </section>
 <section class="panel hidden" id="finish"><div class="result"><div style="font-size:48px">🏆</div><h2>כל הכבוד, פיצחתם את כתב הסתרים!</h2><div class="score" id="finalScore">0</div><p class="muted" id="finalText"></p><button class="primary" id="restart">משחקים שוב</button></div></section>
-<section class="panel" id="keyPanel"><details id="keyDetails"><summary>🔎 מילון כתב הסתרים – כל אות והסימן שלה</summary><p class="muted">לכל אות עברית יש סימן קבוע. היעזרו במילון כדי ללמוד ולפענח.</p><div class="grid" id="alphabet"></div></details></section>
+<section class="panel" id="keyPanel"><details id="keyDetails"><summary>🔎 מילון כתב הסתרים – כל אות והסימן שלה (כולל אותיות סופיות)</summary><p class="muted">לכל אות עברית — כולל אותיות סופיות (ך, ם, ן, ף, ץ) — יש סימן קבוע. היעזרו במילון כדי ללמוד ולפענח.</p><div class="grid" id="alphabet"></div></details></section>
 </main><footer>משחק לימודי לכל המשפחה · כתב סתרים עברי</footer>
 <script>
-const alphabet=[['א','○'],['ב','△'],['ג','□'],['ד','◇'],['ה','☆'],['ו','☼'],['ז','♡'],['ח','♧'],['ט','♤'],['י','♢'],['כ','⌂'],['ל','⚑'],['מ','♫'],['נ','☾'],['ס','⊕'],['ע','⊙'],['פ','∩'],['צ','∪'],['ק','⌁'],['ר','✕'],['ש','≋'],['ת','⌘']];
+const alphabet=[
+  ['א','○'],['ב','△'],['ג','□'],['ד','◇'],['ה','☆'],['ו','☼'],['ז','♡'],['ח','♧'],['ט','♤'],['י','♢'],
+  ['כ','⌂'],['ך','⚿'],['ל','⚑'],['מ','♫'],['ם','❖'],['נ','☾'],['ן','◒'],['ס','⊕'],['ע','⊙'],['פ','∩'],
+  ['ף','⧖'],['צ','∪'],['ץ','✦'],['ק','⌁'],['ר','✕'],['ש','≋'],['ת','⌘']
+];
 const code=Object.fromEntries(alphabet), reverse=Object.fromEntries(alphabet.map(([a,s])=>[s,a]));
 const bank=[
-['שמש','מילה מהשמיים','☀️'],['כוכב','מילה מהשמיים','🌟'],['פרח','צומח בגינה','🌸'],['ספר','קוראים בו','📚'],['שלום','ברכה נעימה','🕊️'],['ילד','בן או בת צעירים','🧒'],['בית','המקום שבו גרים','🏠'],['דגל','מניפים בחג','🚩'],['חלון','דרכו רואים החוצה','🪟'],['תפוח','פרי אדום או ירוק','🍎'],['אריה','מלך החיות','🦁'],['דבורה','מכינה דבש','🐝'],['גשם','יורד מהעננים','🌧️'],['מחברת','כותבים בה','📓'],['משפחה','אמא אבא וילדים','👨‍👩‍👧‍👦'],['חנוכה','חג האור','🕎'],['מנורה','מדליקים בה נרות','🕯️'],['סביבון','משחק של חנוכה','🌀'],['תורה','ספר קדוש','📜'],['שמחה','הרגשה טובה','😊'],['כלב','חבר נאמן','🐶'],['ים','מים כחולים ורחבים','🌊'],['רימון','פרי עם גרגרים','🍎'],['אופניים','רוכבים עליהם','🚲']];
+  ['שמש','מילה מהשמיים','☀️'],['כוכב','מילה מהשמיים','🌟'],['פרח','צומח בגינה','🌸'],['ספר','קוראים בו','📚'],
+  ['שלום','ברכה נעימה','🕊️'],['ילד','בן או בת צעירים','🧒'],['בית','המקום שבו גרים','🏠'],['דגל','מניפים בחג','🚩'],
+  ['חלון','דרכו רואים החוצה','🪟'],['תפוח','פרי אדום או ירוק','🍎'],['אריה','מלך החיות','🦁'],['דבורה','מכינה דבש','🐝'],
+  ['גשם','יורד מהעננים','🌧️'],['מחברת','כותבים בה','📓'],['משפחה','אמא אבא וילדים','👨‍👩‍👧‍👦'],['חנוכה','חג האור','🕎'],
+  ['מנורה','מדליקים בה נרות','🕯️'],['סביבון','משחק של חנוכה','🌀'],['תורה','ספר קדוש','📜'],['שמחה','הרגשה טובה','😊'],
+  ['כלב','חבר נאמן','🐶'],['ים','מים כחולים ורחבים','🌊'],['רימון','פרי עם גרגרים','🍎'],['אופניים','רוכבים עליהם','🚲'],
+  ['חלום','רואים אותו כשישנים','💭'],['ענן','שטים בשמיים','☁️'],['חוף','המקום שבו הים פוגש את החול','🏖️'],['עץ','צומח עם גזע ועלים','🌳'],
+  ['מלך','גר בארמון עם כתר','👑'],['חץ','נורה מקשת','🏹']
+];
 let questions=[],index=0,score=0,locked=false,current=null;
 const $=id=>document.getElementById(id);
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function makeQuestions(){questions=shuffle(bank).slice(0,12)}
 function render(){
  locked=false;current=questions[index];$('round').textContent='שאלה '+(index+1)+' מתוך '+questions.length;$('score').textContent=score;$('bar').style.width=(index/questions.length*100)+'%';$('clue').textContent='רמז: '+current[1]+' '+current[2];
- const chars=[...current[0]],hiddenAt=Math.floor(Math.random()*chars.length),missing=chars[hiddenAt],encoded=chars.map((ch,i)=>i===hiddenAt?null:code[ch]);
+ const chars=[...current[0]],hiddenAt=Math.floor(Math.random()*chars.length),missing=chars[hiddenAt],encoded=chars.map((ch,i)=>i===hiddenAt?null:(code[ch]??ch));
  $('cipher').innerHTML='';encoded.forEach((s,i)=>{const d=document.createElement('div');d.className='cell'+(s===null?' missing':'');d.textContent=s===null?'?':s;$('cipher').append(d)});
  $('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');
  const right=code[missing],wrong=shuffle(alphabet.filter(x=>x[1]!==right)).slice(0,3).map(x=>x[1]),opts=shuffle([right,...wrong]);
