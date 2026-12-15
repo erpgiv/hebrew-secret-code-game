@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554"><title>מפצחים את כתב הסתרים</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--gold:#f5c451;--ink:#172033;--muted:#64748b;--paper:#fff;--bg:#eef3fb;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#dce9ff,var(--bg) 55%);font-family:Arial,"Noto Sans Hebrew",sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(130deg,#101d49,#24458a);color:white;padding:24px 16px 30px;text-align:center;border-bottom:5px solid var(--gold)}
+h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.subtitle{opacity:.9;font-size:16px}
+.wrap{max-width:900px;margin:-14px auto 40px;padding:0 14px}.panel{background:white;border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 35px #1e3a8a16;margin-bottom:16px}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#eff6ff;color:#1d4ed8;border-radius:30px;padding:8px 13px;font-weight:bold}
+h2{font-size:22px;margin:0 0 12px}.muted{color:var(--muted);line-height:1.55}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:14px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#f5c451);transition:width .25s}
+.cipher{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;direction:rtl;min-height:82px;margin:14px 0}.cell{width:52px;height:58px;border:2px solid #dbe4f0;border-radius:13px;background:#f8fafc;display:grid;place-items:center;font-size:34px;font-weight:bold}.cell.missing{border:2px dashed #e0a82e;background:#fff8df;color:#b7791f}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.choice{border:2px solid #dbe4f0;background:#fff;border-radius:14px;min-height:60px;font-size:30px;cursor:pointer;touch-action:manipulation}.choice:hover{border-color:var(--blue);background:#eff6ff}.choice:disabled{cursor:default;opacity:.65}.choice.correct{border-color:#16a34a;background:#dcfce7}.choice.wrong{border-color:#dc2626;background:#fee2e2}
+button.primary{border:0;background:var(--blue);color:white;border-radius:13px;padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer;min-height:48px}button.secondary{border:1px solid #cbd5e1;background:white;color:var(--navy);border-radius:13px;padding:11px 17px;font-size:16px;cursor:pointer;min-height:46px}
+.feedback{min-height:48px;margin:12px 0;font-weight:bold;line-height:1.5}.good{color:var(--green)}.bad{color:var(--red)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.letter{display:flex;align-items:center;justify-content:space-between;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;background:#fbfdff}.letter b{font-size:23px}.letter span{font-size:26px}
+details summary{cursor:pointer;font-weight:bold;color:#1e3a8a;padding:8px 0}
+.hidden{display:none!important}.result{text-align:center;padding:15px}.result .score{font-size:42px;color:#1d4ed8;font-weight:bold}
+footer{text-align:center;color:#64748b;font-size:13px;padding:8px 15px 25px}
+@media(max-width:520px){header{padding:20px 12px 27px}.panel{border-radius:17px}.cell{width:43px;height:51px;font-size:29px}.choices{gap:7px}.choice{min-height:57px;font-size:27px}.topline{align-items:flex-start}}
+</style></head>
+<body>
+<header><h1>🔐 מפצחים את כתב הסתרים</h1><div class="subtitle">לומדים את הסימנים, משלימים מילים ומגלים את הסוד!</div></header>
+<main class="wrap">
+<section class="panel" id="game">
+<div class="topline"><span class="pill" id="round">שאלה 1 מתוך 12</span><span class="pill">⭐ ניקוד: <b id="score">0</b></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2>איזה סימן חסר במילה המוצפנת?</h2>
+<p class="muted" id="clue">רמז: מילה מעולם הטבע</p>
+<div class="cipher" id="cipher" aria-label="מילה מוצפנת"></div>
+<p class="muted" style="text-align:center">בחרו את הסמל המתאים לאות החסרה:</p>
+<div class="choices" id="choices"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="primary hidden" id="next">למילה הבאה ←</button><button class="secondary" id="showKey">הצגת לוח הסימנים</button></div>
+</section>
+<section class="panel hidden" id="finish"><div class="result"><div style="font-size:48px">🏆</div><h2>כל הכבוד, פיצחתם את כתב הסתרים!</h2><div class="score" id="finalScore">0</div><p class="muted" id="finalText"></p><button class="primary" id="restart">משחקים שוב</button></div></section>
+<section class="panel" id="keyPanel"><details id="keyDetails"><summary>🔎 מילון כתב הסתרים – כל אות והסימן שלה</summary><p class="muted">לכל אות עברית יש סימן קבוע. היעזרו במילון כדי ללמוד ולפענח.</p><div class="grid" id="alphabet"></div></details></section>
+</main><footer>משחק לימודי לכל המשפחה · כתב סתרים עברי</footer>
+<script>
+const alphabet=[['א','○'],['ב','△'],['ג','□'],['ד','◇'],['ה','☆'],['ו','☼'],['ז','♡'],['ח','♧'],['ט','♤'],['י','♢'],['כ','⌂'],['ל','⚑'],['מ','♫'],['נ','☾'],['ס','⊕'],['ע','⊙'],['פ','∩'],['צ','∪'],['ק','⌁'],['ר','✕'],['ש','≋'],['ת','⌘']];
+const code=Object.fromEntries(alphabet), reverse=Object.fromEntries(alphabet.map(([a,s])=>[s,a]));
+const bank=[
+['שמש','מילה מהשמיים','☀️'],['כוכב','מילה מהשמיים','🌟'],['פרח','צומח בגינה','🌸'],['ספר','קוראים בו','📚'],['שלום','ברכה נעימה','🕊️'],['ילד','בן או בת צעירים','🧒'],['בית','המקום שבו גרים','🏠'],['דגל','מניפים בחג','🚩'],['חלון','דרכו רואים החוצה','🪟'],['תפוח','פרי אדום או ירוק','🍎'],['אריה','מלך החיות','🦁'],['דבורה','מכינה דבש','🐝'],['גשם','יורד מהעננים','🌧️'],['מחברת','כותבים בה','📓'],['משפחה','אמא אבא וילדים','👨‍👩‍👧‍👦'],['חנוכה','חג האור','🕎'],['מנורה','מדליקים בה נרות','🕯️'],['סביבון','משחק של חנוכה','🌀'],['תורה','ספר קדוש','📜'],['שמחה','הרגשה טובה','😊'],['כלב','חבר נאמן','🐶'],['ים','מים כחולים ורחבים','🌊'],['רימון','פרי עם גרגרים','🍎'],['אופניים','רוכבים עליהם','🚲']];
+let questions=[],index=0,score=0,locked=false,current=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makeQuestions(){questions=shuffle(bank).slice(0,12)}
+function render(){
+ locked=false;current=questions[index];$('round').textContent='שאלה '+(index+1)+' מתוך '+questions.length;$('score').textContent=score;$('bar').style.width=(index/questions.length*100)+'%';$('clue').textContent='רמז: '+current[1]+' '+current[2];
+ const chars=[...current[0]],hiddenAt=Math.floor(Math.random()*chars.length),missing=chars[hiddenAt],encoded=chars.map((ch,i)=>i===hiddenAt?null:code[ch]);
+ $('cipher').innerHTML='';encoded.forEach((s,i)=>{const d=document.createElement('div');d.className='cell'+(s===null?' missing':'');d.textContent=s===null?'?':s;$('cipher').append(d)});
+ $('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');
+ const right=code[missing],wrong=shuffle(alphabet.filter(x=>x[1]!==right)).slice(0,3).map(x=>x[1]),opts=shuffle([right,...wrong]);
+ $('choices').innerHTML='';opts.forEach(s=>{const b=document.createElement('button');b.className='choice';b.textContent=s;b.setAttribute('aria-label','סמל '+s);b.onclick=()=>answer(s,right,missing,b);$('choices').append(b)});
+}
+function answer(chosen,right,letter,button){if(locked)return;locked=true;const buttons=[...$('choices').children];buttons.forEach(b=>{b.disabled=true;if(b.textContent===right)b.classList.add('correct')});if(chosen===right){score+=10;$('feedback').textContent='מצוין! הסימן '+right+' הוא האות '+letter+'. המילה היא: '+current[0];$('feedback').classList.add('good')}else{$('feedback').textContent='כמעט! הסימן הנכון הוא '+right+' = '+letter+'. המילה היא: '+current[0];$('feedback').classList.add('bad');button.classList.add('wrong')}$('score').textContent=score;$('next').textContent=index===questions.length-1?'לסיום המשחק 🏆':'למילה הבאה ←';$('next').classList.remove('hidden')}
+function next(){index++;if(index>=questions.length){$('game').classList.add('hidden');$('finish').classList.remove('hidden');$('finalScore').textContent=score+' נקודות';$('finalText').textContent=score>=100?'מדהים! אתם מומחים בכתב סתרים.':score>=70?'עבודה יפה! אתם בדרך להיות מפענחים מעולים.':'כל התחלה היא הצלחה. נסו שוב ותשתפרו!';$('bar').style.width='100%'}else render()}
+$('next').onclick=next;$('restart').onclick=()=>{score=0;index=0;makeQuestions();$('finish').classList.add('hidden');$('game').classList.remove('hidden');render()};
+$('showKey').onclick=()=>{$('keyDetails').open=true;$('keyPanel').scrollIntoView({behavior:'smooth',block:'nearest'})};
+alphabet.forEach(([letter,symbol])=>{const d=document.createElement('div');d.className='letter';d.innerHTML='<b>'+letter+'</b><span>'+symbol+'</span>';$('alphabet').append(d)});
+makeQuestions();render();
+</script></body></html>
