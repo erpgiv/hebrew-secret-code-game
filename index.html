@@ -4,48 +4,91 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172554"><title>מפצחים את כתב הסתרים</title>
 <style>
-:root{--navy:#172554;--blue:#2563eb;--gold:#f5c451;--ink:#172033;--muted:#64748b;--paper:#fff;--bg:#eef3fb;--green:#15803d;--red:#b91c1c}
+:root{--navy:#172554;--blue:#2563eb;--gold:#f5c451;--ink:#172033;--muted:#64748b;--paper:#fff;--bg:#eef3fb;--green:#15803d;--red:#b91c1c;--soft:#f8fafc}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#dce9ff,var(--bg) 55%);font-family:Arial,"Noto Sans Hebrew",sans-serif;color:var(--ink);min-height:100vh}
 header{background:linear-gradient(130deg,#101d49,#24458a);color:white;padding:24px 16px 30px;text-align:center;border-bottom:5px solid var(--gold)}
-h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.subtitle{opacity:.9;font-size:16px}
-.wrap{max-width:900px;margin:-14px auto 40px;padding:0 14px}.panel{background:white;border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 35px #1e3a8a16;margin-bottom:16px}
+h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.subtitle{opacity:.92;font-size:16px}
+.wrap{max-width:920px;margin:-14px auto 40px;padding:0 14px}.panel{background:white;border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 35px #1e3a8a16;margin-bottom:16px}
 .topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#eff6ff;color:#1d4ed8;border-radius:30px;padding:8px 13px;font-weight:bold}
-h2{font-size:22px;margin:0 0 12px}.muted{color:var(--muted);line-height:1.55}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:14px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#f5c451);transition:width .25s}
-.cipher{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;direction:rtl;min-height:82px;margin:14px 0}.cell{width:52px;height:58px;border:2px solid #dbe4f0;border-radius:13px;background:#f8fafc;display:grid;place-items:center;font-size:34px;font-weight:bold}.cell.missing{border:2px dashed #e0a82e;background:#fff8df;color:#b7791f}
-.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.choice{border:2px solid #dbe4f0;background:#fff;border-radius:14px;min-height:60px;font-size:30px;cursor:pointer;touch-action:manipulation}.choice:hover{border-color:var(--blue);background:#eff6ff}.choice:disabled{cursor:default;opacity:.65}.choice.correct{border-color:#16a34a;background:#dcfce7}.choice.wrong{border-color:#dc2626;background:#fee2e2}
+.sound-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:30px;padding:8px 14px;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit}
+.sound-btn.muted{background:#f1f5f9;color:#64748b;border-color:#cbd5e1}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px;padding:14px;background:var(--soft);border:1px solid #e2e8f0;border-radius:16px}
+.control-group label{display:block;font-size:13px;font-weight:bold;color:#334155;margin-bottom:6px}
+select{width:100%;padding:10px 12px;border-radius:11px;border:1px solid #cbd5e1;background:white;font-size:15px;font-family:inherit;color:var(--ink)}
+h2{font-size:22px;margin:0 0 10px}.muted{color:var(--muted);line-height:1.55}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:14px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#f5c451);transition:width .25s}
+.cipher{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;direction:rtl;min-height:82px;margin:14px 0}.cell{width:54px;height:60px;border:2px solid #dbe4f0;border-radius:13px;background:#f8fafc;display:grid;place-items:center;font-size:34px;font-weight:bold}.cell.missing{border:2px dashed #e0a82e;background:#fff8df;color:#b7791f}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.choice{border:2px solid #dbe4f0;background:#fff;border-radius:14px;min-height:62px;font-size:28px;font-weight:bold;cursor:pointer;touch-action:manipulation;padding:8px 12px}.choice.word-choice{font-size:22px}.choice:hover{border-color:var(--blue);background:#eff6ff}.choice:disabled{cursor:default;opacity:.7}.choice.correct{border-color:#16a34a;background:#dcfce7}.choice.wrong{border-color:#dc2626;background:#fee2e2}
 button.primary{border:0;background:var(--blue);color:white;border-radius:13px;padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer;min-height:48px}button.secondary{border:1px solid #cbd5e1;background:white;color:var(--navy);border-radius:13px;padding:11px 17px;font-size:16px;cursor:pointer;min-height:46px}
-.feedback{min-height:48px;margin:12px 0;font-weight:bold;line-height:1.5}.good{color:var(--green)}.bad{color:var(--red)}
+.feedback{min-height:54px;margin:14px 0;font-weight:bold;line-height:1.55;padding:10px 14px;border-radius:12px;background:#f8fafc}.good{color:var(--green);background:#f0fdf4}.bad{color:var(--red);background:#fef2f2}.ped-note{display:block;font-weight:normal;color:#1e3a8a;margin-top:4px;font-size:14px}
 .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.letter{display:flex;align-items:center;justify-content:space-between;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;background:#fbfdff}.letter b{font-size:23px}.letter span{font-size:26px}
 details summary{cursor:pointer;font-weight:bold;color:#1e3a8a;padding:8px 0}
 .hidden{display:none!important}.result{text-align:center;padding:15px}.result .score{font-size:42px;color:#1d4ed8;font-weight:bold}
 footer{text-align:center;color:#64748b;font-size:13px;padding:8px 15px 25px}
-@media(max-width:520px){header{padding:20px 12px 27px}.panel{border-radius:17px}.cell{width:43px;height:51px;font-size:29px}.choices{gap:7px}.choice{min-height:57px;font-size:27px}.topline{align-items:flex-start}}
+@media(max-width:520px){header{padding:20px 12px 27px}.panel{border-radius:17px}.cell{width:44px;height:52px;font-size:28px}.choices{gap:8px}.choice{min-height:58px;font-size:25px}.topline{align-items:flex-start}}
 </style></head>
 <body>
-<header><h1>🔐 מפצחים את כתב הסתרים</h1><div class="subtitle">לומדים את הסימנים, משלימים מילים ומגלים את הסוד!</div></header>
+<header><h1>🔐 מפצחים את כתב הסתרים</h1><div class="subtitle">לומדים את הסימנים, מתרגלים אותיות סופיות ומגלים את הסוד!</div></header>
 <main class="wrap">
 <section class="panel" id="game">
-<div class="topline"><span class="pill" id="round">שאלה 1 מתוך 12</span><span class="pill">⭐ ניקוד: <b id="score">0</b></span></div>
+<div class="controls">
+  <div class="control-group">
+    <label for="modeSelect">סגנון משחק:</label>
+    <select id="modeSelect">
+      <option value="missing-symbol">השלמת סימן למילה</option>
+      <option value="final-letters">מיקוד באותיות סופיות (ך ם ן ף ץ)</option>
+      <option value="reverse-letter">זיהוי האות מהסימן (הפוך)</option>
+      <option value="whole-word">פענוח מילה שלמה</option>
+    </select>
+  </div>
+  <div class="control-group">
+    <label for="lengthSelect">מספר שאלות בסיבוב:</label>
+    <select id="lengthSelect">
+      <option value="8">8 שאלות (מתאים לקטנטנים)</option>
+      <option value="12" selected>12 שאלות (רגיל)</option>
+      <option value="18">18 שאלות (אתגר ארוך)</option>
+    </select>
+  </div>
+</div>
+
+<div class="topline">
+  <span class="pill" id="round">שאלה 1 מתוך 12</span>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">🔊 צלילים פעילים</button>
+    <span class="pill">⭐ ניקוד: <b id="score">0</b></span>
+  </div>
+</div>
 <div class="progress"><div class="bar" id="bar"></div></div>
-<h2>איזה סימן חסר במילה המוצפנת?</h2>
+<h2 id="questionTitle">איזה סימן חסר במילה המוצפנת?</h2>
 <p class="muted" id="clue">רמז: מילה מעולם הטבע</p>
 <div class="cipher" id="cipher" aria-label="מילה מוצפנת"></div>
-<p class="muted" style="text-align:center">בחרו את הסמל המתאים לאות החסרה:</p>
+<p class="muted" id="promptText" style="text-align:center">בחרו את הסמל המתאים לאות החסרה:</p>
 <div class="choices" id="choices"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div>
 <div class="actions"><button class="primary hidden" id="next">למילה הבאה ←</button><button class="secondary" id="showKey">הצגת לוח הסימנים</button></div>
 </section>
+
 <section class="panel hidden" id="finish"><div class="result"><div style="font-size:48px">🏆</div><h2>כל הכבוד, פיצחתם את כתב הסתרים!</h2><div class="score" id="finalScore">0</div><p class="muted" id="finalText"></p><button class="primary" id="restart">משחקים שוב</button></div></section>
 <section class="panel" id="keyPanel"><details id="keyDetails"><summary>🔎 מילון כתב הסתרים – כל אות והסימן שלה (כולל אותיות סופיות)</summary><p class="muted">לכל אות עברית — כולל אותיות סופיות (ך, ם, ן, ף, ץ) — יש סימן קבוע. היעזרו במילון כדי ללמוד ולפענח.</p><div class="grid" id="alphabet"></div></details></section>
-</main><footer>משחק לימודי לכל המשפחה · כתב סתרים עברי</footer>
+</main>
+<footer>משחק לימודי לכל המשפחה · כתב סתרים עברי</footer>
+
 <script>
 const alphabet=[
   ['א','○'],['ב','△'],['ג','□'],['ד','◇'],['ה','☆'],['ו','☼'],['ז','♡'],['ח','♧'],['ט','♤'],['י','♢'],
   ['כ','⌂'],['ך','⚿'],['ל','⚑'],['מ','♫'],['ם','❖'],['נ','☾'],['ן','◒'],['ס','⊕'],['ע','⊙'],['פ','∩'],
   ['ף','⧖'],['צ','∪'],['ץ','✦'],['ק','⌁'],['ר','✕'],['ש','≋'],['ת','⌘']
 ];
-const code=Object.fromEntries(alphabet), reverse=Object.fromEntries(alphabet.map(([a,s])=>[s,a]));
+const code=Object.fromEntries(alphabet);
+const finalLetterInfo={
+  'ך':'אות כ׳ סופית — מופיעה בסוף מילה (כמו במילה "מלך").',
+  'ם':'אות מ׳ סופית — מופיעה בסוף מילה (כמו במילה "ים" או "חלום").',
+  'ן':'אות נ׳ סופית — מופיעה בסוף מילה (כמו במילה "ענן").',
+  'ף':'אות פ׳ סופית — מופיעה בסוף מילה (כמו במילה "חוף").',
+  'ץ':'אות צ׳ סופית — מופיעה בסוף מילה (כמו במילה "חץ").'
+};
+const similarSymbolPairs=[['∩','∪'],['○','⊕'],['△','◇'],['□','❖'],['☾','◒']];
+
 const bank=[
   ['שמש','מילה מהשמיים','☀️'],['כוכב','מילה מהשמיים','🌟'],['פרח','צומח בגינה','🌸'],['ספר','קוראים בו','📚'],
   ['שלום','ברכה נעימה','🕊️'],['ילד','בן או בת צעירים','🧒'],['בית','המקום שבו גרים','🏠'],['דגל','מניפים בחג','🚩'],
@@ -56,22 +99,283 @@ const bank=[
   ['חלום','רואים אותו כשישנים','💭'],['ענן','שטים בשמיים','☁️'],['חוף','המקום שבו הים פוגש את החול','🏖️'],['עץ','צומח עם גזע ועלים','🌳'],
   ['מלך','גר בארמון עם כתר','👑'],['חץ','נורה מקשת','🏹']
 ];
+
 let questions=[],index=0,score=0,locked=false,current=null;
+let soundEnabled=true,audioCtx=null;
 const $=id=>document.getElementById(id);
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function makeQuestions(){questions=shuffle(bank).slice(0,12)}
-function render(){
- locked=false;current=questions[index];$('round').textContent='שאלה '+(index+1)+' מתוך '+questions.length;$('score').textContent=score;$('bar').style.width=(index/questions.length*100)+'%';$('clue').textContent='רמז: '+current[1]+' '+current[2];
- const chars=[...current[0]],hiddenAt=Math.floor(Math.random()*chars.length),missing=chars[hiddenAt],encoded=chars.map((ch,i)=>i===hiddenAt?null:(code[ch]??ch));
- $('cipher').innerHTML='';encoded.forEach((s,i)=>{const d=document.createElement('div');d.className='cell'+(s===null?' missing':'');d.textContent=s===null?'?':s;$('cipher').append(d)});
- $('feedback').textContent='';$('feedback').className='feedback';$('next').classList.add('hidden');
- const right=code[missing],wrong=shuffle(alphabet.filter(x=>x[1]!==right)).slice(0,3).map(x=>x[1]),opts=shuffle([right,...wrong]);
- $('choices').innerHTML='';opts.forEach(s=>{const b=document.createElement('button');b.className='choice';b.textContent=s;b.setAttribute('aria-label','סמל '+s);b.onclick=()=>answer(s,right,missing,b);$('choices').append(b)});
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+
+function getAudioContext(){
+  if(!soundEnabled)return null;
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return null;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  return audioCtx;
 }
-function answer(chosen,right,letter,button){if(locked)return;locked=true;const buttons=[...$('choices').children];buttons.forEach(b=>{b.disabled=true;if(b.textContent===right)b.classList.add('correct')});if(chosen===right){score+=10;$('feedback').textContent='מצוין! הסימן '+right+' הוא האות '+letter+'. המילה היא: '+current[0];$('feedback').classList.add('good')}else{$('feedback').textContent='כמעט! הסימן הנכון הוא '+right+' = '+letter+'. המילה היא: '+current[0];$('feedback').classList.add('bad');button.classList.add('wrong')}$('score').textContent=score;$('next').textContent=index===questions.length-1?'לסיום המשחק 🏆':'למילה הבאה ←';$('next').classList.remove('hidden')}
-function next(){index++;if(index>=questions.length){$('game').classList.add('hidden');$('finish').classList.remove('hidden');$('finalScore').textContent=score+' נקודות';$('finalText').textContent=score>=100?'מדהים! אתם מומחים בכתב סתרים.':score>=70?'עבודה יפה! אתם בדרך להיות מפענחים מעולים.':'כל התחלה היא הצלחה. נסו שוב ותשתפרו!';$('bar').style.width='100%'}else render()}
-$('next').onclick=next;$('restart').onclick=()=>{score=0;index=0;makeQuestions();$('finish').classList.add('hidden');$('game').classList.remove('hidden');render()};
+
+function playTone(freq,duration,delay=0,type='sine',gainPeak=0.14){
+  const ctx=getAudioContext();
+  if(!ctx)return;
+  const now=ctx.currentTime+delay;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(gainPeak,now+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now+duration+0.02);
+}
+
+function playEncouragement(){
+  playTone(523.25,0.14,0,'triangle',0.15);    // דו
+  playTone(659.25,0.14,0.11,'triangle',0.15); // מי
+  playTone(783.99,0.22,0.22,'triangle',0.16); // סול
+}
+
+function playError(){
+  playTone(260,0.16,0,'sine',0.12);
+  playTone(196,0.22,0.13,'sine',0.11);
+}
+
+function playFinish(){
+  playTone(523.25,0.13,0,'triangle',0.14);
+  playTone(659.25,0.13,0.11,'triangle',0.14);
+  playTone(783.99,0.13,0.22,'triangle',0.14);
+  playTone(1046.5,0.32,0.33,'triangle',0.17);
+}
+
+function updateSoundButton(){
+  const btn=$('soundToggle');
+  btn.textContent=soundEnabled?'🔊 צלילים פעילים':'🔇 מושתק';
+  btn.classList.toggle('muted',!soundEnabled);
+  btn.setAttribute('aria-pressed',String(soundEnabled));
+}
+
+function hasFinalLetter(word){return [...word].some(ch=>Boolean(finalLetterInfo[ch]))}
+
+function areSymbolsTooSimilar(symA,symB){
+  return similarSymbolPairs.some(([x,y])=>(x===symA&&y===symB)||(x===symB&&y===symA));
+}
+
+function pickDistractorSymbols(rightSymbol,count=3){
+  const pool=shuffle(alphabet.map(([,s])=>s).filter(s=>s!==rightSymbol));
+  const chosen=[];
+  for(const s of pool){
+    if(chosen.length>=count)break;
+    if(!areSymbolsTooSimilar(rightSymbol,s) && !chosen.some(c=>areSymbolsTooSimilar(c,s))){
+      chosen.push(s);
+    }
+  }
+  for(const s of pool){
+    if(chosen.length>=count)break;
+    if(!chosen.includes(s))chosen.push(s);
+  }
+  return chosen;
+}
+
+function makeQuestions(){
+  const mode=$('modeSelect').value;
+  const count=Number($('lengthSelect').value);
+  let source=bank;
+  if(mode==='final-letters'){
+    const withFinals=bank.filter(([w])=>hasFinalLetter(w));
+    source=withFinals.length?withFinals:bank;
+  }
+  const list=[];
+  while(list.length<count){
+    list.push(...shuffle(source));
+  }
+  questions=list.slice(0,count);
+}
+
+function chooseHiddenIndex(chars,mode){
+  if(mode==='final-letters'){
+    const finalIndices=chars.map((ch,i)=>finalLetterInfo[ch]?i:-1).filter(i=>i!==-1);
+    if(finalIndices.length)return finalIndices[Math.floor(Math.random()*finalIndices.length)];
+  }
+  return Math.floor(Math.random()*chars.length);
+}
+
+function render(){
+  locked=false;
+  current=questions[index];
+  const mode=$('modeSelect').value;
+  const total=questions.length;
+  $('round').textContent='שאלה '+(index+1)+' מתוך '+total;
+  $('score').textContent=score;
+  $('bar').style.width=(index/total*100)+'%';
+  $('clue').textContent='רמז: '+current[1]+' '+current[2];
+  $('feedback').textContent='';
+  $('feedback').className='feedback';
+  $('next').classList.add('hidden');
+  $('cipher').innerHTML='';
+  $('choices').innerHTML='';
+
+  const word=current[0];
+  const chars=[...word];
+
+  if(mode==='whole-word'){
+    $('questionTitle').textContent='איזו מילה מסתתרת בכתב הסתרים?';
+    $('promptText').textContent='בחרו את המילה הנכונה:';
+    chars.forEach(ch=>{
+      const d=document.createElement('div');
+      d.className='cell';
+      d.textContent=code[ch]??ch;
+      $('cipher').append(d);
+    });
+    const wrongWords=shuffle(bank.map(([w])=>w).filter(w=>w!==word)).slice(0,3);
+    const opts=shuffle([word,...wrongWords]);
+    opts.forEach(w=>{
+      const b=document.createElement('button');
+      b.className='choice word-choice';
+      b.textContent=w;
+      b.onclick=()=>handleWholeWordAnswer(w,word,b);
+      $('choices').append(b);
+    });
+    return;
+  }
+
+  const hiddenAt=chooseHiddenIndex(chars,mode);
+  const missing=chars[hiddenAt];
+  const rightSymbol=code[missing];
+
+  if(mode==='reverse-letter'){
+    $('questionTitle').textContent='איזו אות עברית מסתתרת בסימן המודגש?';
+    $('promptText').textContent='בחרו את האות המתאימה לסימן המודגש:';
+    chars.forEach((ch,i)=>{
+      const d=document.createElement('div');
+      d.className='cell'+(i===hiddenAt?' missing':'');
+      d.textContent=code[ch]??ch;
+      $('cipher').append(d);
+    });
+    const wrongLetters=shuffle(alphabet.map(([l])=>l).filter(l=>l!==missing)).slice(0,3);
+    const opts=shuffle([missing,...wrongLetters]);
+    opts.forEach(letter=>{
+      const b=document.createElement('button');
+      b.className='choice';
+      b.textContent=letter;
+      b.setAttribute('aria-label','אות '+letter);
+      b.onclick=()=>handleLetterOrSymbolAnswer(letter===missing,rightSymbol,missing,b);
+      $('choices').append(b);
+    });
+    return;
+  }
+
+  $('questionTitle').textContent=mode==='final-letters'
+    ?'השלימו את הסימן של האות הסופית:'
+    :'איזה סימן חסר במילה המוצפנת?';
+  $('promptText').textContent='בחרו את הסמל המתאים לאות החסרה:';
+  chars.forEach((ch,i)=>{
+    const d=document.createElement('div');
+    d.className='cell'+(i===hiddenAt?' missing':'');
+    d.textContent=i===hiddenAt?'?':(code[ch]??ch);
+    $('cipher').append(d);
+  });
+
+  const wrongSymbols=pickDistractorSymbols(rightSymbol,3);
+  const opts=shuffle([rightSymbol,...wrongSymbols]);
+  opts.forEach(sym=>{
+    const b=document.createElement('button');
+    b.className='choice';
+    b.textContent=sym;
+    b.setAttribute('aria-label','סמל '+sym);
+    b.onclick=()=>handleLetterOrSymbolAnswer(sym===rightSymbol,rightSymbol,missing,b);
+    $('choices').append(b);
+  });
+}
+
+function appendPedagogicalNote(letter){
+  if(finalLetterInfo[letter]){
+    const note=document.createElement('span');
+    note.className='ped-note';
+    note.textContent='💡 טיפ: '+finalLetterInfo[letter];
+    $('feedback').append(note);
+  }
+}
+
+function finishTurn(isCorrect,mainText,button){
+  if(locked)return;
+  locked=true;
+  [...$('choices').children].forEach(b=>{b.disabled=true});
+  if(isCorrect){
+    score+=10;
+    $('feedback').classList.add('good');
+    if(button)button.classList.add('correct');
+    playEncouragement();
+  }else{
+    $('feedback').classList.add('bad');
+    if(button)button.classList.add('wrong');
+    playError();
+  }
+  $('feedback').textContent=mainText;
+  $('score').textContent=score;
+  $('next').textContent=index===questions.length-1?'לסיום המשחק 🏆':'למילה הבאה ←';
+  $('next').classList.remove('hidden');
+}
+
+function handleLetterOrSymbolAnswer(isCorrect,rightSymbol,letter,button){
+  [...$('choices').children].forEach(b=>{
+    if(b.textContent===rightSymbol||b.textContent===letter)b.classList.add('correct');
+  });
+  const text=isCorrect
+    ?`מצוין! הסימן ${rightSymbol} הוא האות ${letter}. המילה היא: ${current[0]}`
+    :`כמעט! הסימן ${rightSymbol} שייך לאות ${letter}. המילה היא: ${current[0]}`;
+  finishTurn(isCorrect,text,button);
+  appendPedagogicalNote(letter);
+}
+
+function handleWholeWordAnswer(chosenWord,rightWord,button){
+  [...$('choices').children].forEach(b=>{
+    if(b.textContent===rightWord)b.classList.add('correct');
+  });
+  const text=chosenWord===rightWord
+    ?`מצוין! פענחתם את המילה "${rightWord}".`
+    :`כמעט! המילה המוצפנת היא "${rightWord}".`;
+  finishTurn(chosenWord===rightWord,text,button);
+  const finalCh=[...rightWord].find(ch=>finalLetterInfo[ch]);
+  if(finalCh)appendPedagogicalNote(finalCh);
+}
+
+function next(){
+  index++;
+  if(index>=questions.length){
+    $('game').classList.add('hidden');
+    $('finish').classList.remove('hidden');
+    $('finalScore').textContent=score+' נקודות';
+    $('finalText').textContent=score>=100?'מדהים! אתם מומחים בכתב סתרים.':score>=70?'עבודה יפה! אתם בדרך להיות מפענחים מעולים.':'כל התחלה היא הצלחה. נסו שוב ותשתפרו!';
+    $('bar').style.width='100%';
+    playFinish();
+  }else{
+    render();
+  }
+}
+
+function startNewRound(){
+  score=0;
+  index=0;
+  makeQuestions();
+  $('finish').classList.add('hidden');
+  $('game').classList.remove('hidden');
+  render();
+}
+
+$('soundToggle').onclick=()=>{
+  soundEnabled=!soundEnabled;
+  updateSoundButton();
+  if(soundEnabled)playTone(587.33,0.1,0,'triangle',0.1);
+};
+$('modeSelect').onchange=startNewRound;
+$('lengthSelect').onchange=startNewRound;
+$('next').onclick=next;
+$('restart').onclick=startNewRound;
 $('showKey').onclick=()=>{$('keyDetails').open=true;$('keyPanel').scrollIntoView({behavior:'smooth',block:'nearest'})};
 alphabet.forEach(([letter,symbol])=>{const d=document.createElement('div');d.className='letter';d.innerHTML='<b>'+letter+'</b><span>'+symbol+'</span>';$('alphabet').append(d)});
-makeQuestions();render();
+updateSoundButton();
+makeQuestions();
+render();
 </script></body></html>
